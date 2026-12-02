@@ -74,90 +74,90 @@ return {
 			local lspconfig = require("lspconfig")
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-			lspconfig.asm_lsp.setup({
+			vim.lsp.config("asm_lsp", {
 				cmd = {"asm_lsp"},
 				capabilities = capabilities,
 				filetypes = {"asm", "s", "S"},
 			})
-			lspconfig.ast_grep.setup({
+			vim.lsp.config("ast_grep", {
 				cmd = {"ast_grep"},
 				capabilities = capabilities,
 				filetypes = {"c", "cpp", "rs", "go", "java", "py", "cs", "js", "jsx", "ts", "html", "css", "kt", "dart", "lua" }
 			})
-			lspconfig.bashls.setup({
+			vim.lsp.config("bashls", {
 				cmd = {"bashls"},
 				capabilities = capabilities,
 				filetypes = {"sh"},
 			})
-			lspconfig.biome.setup({
+			vim.lsp.config("biome", {
 				cmd = {"biome"},
 				capabilities = capabilities,
 				filetypes = {"json", "js", "ts"},
 			})
-			lspconfig.clangd.setup({
+			vim.lsp.config("clangd", {
 				cmd = {"clangd"},
 				capabilities = capabilities,
 				filetypes = {"c", "cpp"},
 			})
-			lspconfig.cssls.setup({
+			vim.lsp.config("cssls", {
 				cmd = {"cssls"},
 				capabilities = capabilities,
 				filetypes = {"css", "less", "scss"},
 			})
-			lspconfig.gopls.setup({
+			vim.lsp.config("gopls", {
 				cmd = {"gopls"},
 				capabilities = capabilities,
 				filetypes = {"go"},
 			})
-			lspconfig.harper_ls.setup({
+			vim.lsp.config("harper_ls", {
 				capabilities = capabilities,
 				filetypes = {"md", "rs", "ts", "js", "py", "go", "c", "cpp", "rb", "cs", "toml", "lua", "java" },
 			})
-			lspconfig.html.setup({
+			vim.lsp.config("html", {
 				-- cmd = {"html"},
 				capabilities = capabilities,
 				filetypes = {},
 			})
-			lspconfig.jdtls.setup({
+			vim.lsp.config("jdtls", {
 				cmd = {"jdtls"},
 				capabilities = capabilities,
 				filetypes = {"java"},
 			})
-			lspconfig.jsonls.setup({
+			vim.lsp.config("jsonls", {
 				cmd = {"jsonls"},
 				capabilities = capabilities,
 				filetypes = {"json"},
 			})
-			lspconfig.lua_ls.setup({
+			vim.lsp.config("lua_ls", {
 				-- cmd = {"lua_ls"},
 				capabilities = capabilities,
 				filetypes = {"lua"},
 			})
-			lspconfig.markdown_oxide.setup({
+			vim.lsp.config("markdown_oxide", {
 				cmd = {"markdown_oxide"},
 				capabilities = capabilities,
 				filetypes = {"md"},
 			})
-			lspconfig.neocmake.setup({
+			vim.lsp.config("neocmake", {
 				cmd = {"neocmake"},
 				capabilities = capabilities,
 			})
-			lspconfig.omnisharp.setup({
+			vim.lsp.config("omnisharp", {
 				cmd = {"omnisharp"},
 				capabilities = capabilities,
 				filetypes = {"cs"},
 			})
-			lspconfig.pylsp.setup({
+			vim.lsp.config("pylsp", {
 				cmd = {"pylsp"},
 				capabilities = capabilities,
 				filetypes = {"py"},
 			})
-			lspconfig.tailwindcss.setup({
+			vim.lsp.config("tailwindcss", {
 				cmd = {"tailwindcss"},
 				capabilities = capabilities,
 				filetypes = {"css"},
 			})
-			lspconfig.rust_analyzer.setup({
+			vim.lsp.config("rust_analyzer", {
 				settings = {
 					["rust_analyzer"] = {
 						diagnostics = {
@@ -169,7 +169,7 @@ return {
 				},
 				capabilities = capabilities,
 			})
-			lspconfig.ts_ls.setup({
+			vim.lsp.config("ts_ls", {
 				cmd = {"ts_ls"},
 				capabilities = capabilities,
 				filetypes = {"ts", "js"},
