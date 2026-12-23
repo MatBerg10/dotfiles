@@ -12,14 +12,31 @@ return {
 		config = function()
 			-- TRY TO MAKE TELESCOPE COLOR CHANGE PER COLORSCHEME (EDIT COLORSCHEME PLUGIN) -> BROWSE HIGHLIGHT GROUPS ==> :Telescope highlights
 			local colors = require("catppuccin.palettes").get_palette()
-			local TelescopeColor = {
+			local function set_telescope_hl()
+				local TelescopeColor = {
 
-				TelescopeBorder = { fg = colors.mantle, bg = "none" },
-			}
+					TelescopeNormal = { bg = colors.mantle, fg = colors.text },
+					TelescopeBorder = { bg = colors.mantle, fg = colors.mantle },
 
-			for hl, col in pairs(TelescopeColor) do
-				vim.api.nvim_set_hl(0, hl, col)
+					TelescopePromptNormal = { bg = colors.surface0 },
+					TelescopePromptTitle = { bg = colors.red, fg = colors.mantle },
+					TelescopePromptBorder = { bg = colors.surface0, fg = colors.surface0 },
+					TelescopePromptCounter = { bg = colors.surface0 },
+
+					TelescopeResultsTitle = { fg = colors.mantle, bg = colors.mantle },
+
+					TelescopeSelection = { bg = colors.surface0, fg = colors.text },
+
+					TelescopePreviewTitle = { bg = colors.green, fg = colors.mantle },
+				}
+
+				for hl, col in pairs(TelescopeColor) do
+					vim.api.nvim_set_hl(0, hl, col)
+				end
 			end
+
+			set_telescope_hl()
+			vim.api.nvim_create_autocmd("ColorScheme", { callback = set_telescope_hl })
 
 			require("telescope").setup({
 				defaults = {
@@ -33,13 +50,14 @@ return {
 						"--column",
 						"--smart-case",
 					},
-					prompt_prefix = "   ",
+					prompt_prefix = " ⌕ ",
 					selection_caret = "  ",
 					entry_prefix = "  ",
 					initial_mode = "insert",
 					selection_strategy = "reset",
 					sorting_strategy = "ascending",
 					layout_strategy = "horizontal",
+					results_title = false,
 					layout_config = {
 						horizontal = {
 							prompt_position = "top",
@@ -52,7 +70,7 @@ return {
 						},
 					},
 					width = 0.87,
-					height = 0.80,
+					height = 0.8,
 					preview_cutoff = 120,
 				},
 				file_sorter = require("telescope.sorters").get_fuzzy_file,

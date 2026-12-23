@@ -53,7 +53,7 @@ vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, {})
 vim.keymap.set("n", "<leader>nr", vim.lsp.buf.references, {})
 
 vim.keymap.set("n", "<leader>fa", function()
-	require("telescope.builtin").find_files({ cwd = "/home" })
+	require("telescope.builtin").find_files({ cwd = "/" })
 end)
 vim.keymap.set("n", "<leader>ff", function()
 	require("telescope.builtin").find_files({ cwd = vim.fn.expand("%:p:h") })

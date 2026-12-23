@@ -12,6 +12,7 @@ return {
 
 	{
 		"hrsh7th/nvim-cmp",
+		dependencies = { "zjp-CN/nvim-cmp-lsp-rs", "petertriho/cmp-git"},
 		config = function()
 			local cmp = require("cmp")
 			local cmp_autopairs = require("nvim-autopairs.completion.cmp")
@@ -35,15 +36,20 @@ return {
 					["<S-Tab>"] = cmp.mapping.select_prev_item(),
 					["<C-b>"] = cmp.mapping.scroll_docs(-4),
 					["<C-f>"] = cmp.mapping.scroll_docs(4),
-					["<C-Space>"] = cmp.mapping.complete(),
+					["<C-z>"] = cmp.mapping.complete(),
 					["<C-e>"] = cmp.mapping.abort(),
 					["<CR>"] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
 				}),
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
-					{ name = "luasnip" },
-				}, {
+					{ name = "luasnip"},
+					{ name = "cmp_lsp_rs"},
+					{ name = "nvim_lsp_signature_help"},
+					{ name = "git"},
+					{ name = "zsh"},
+					{ name = "nvim-html-css"},
 					{ name = "buffer" },
+					{ name = "nvim_lua" },
 				}),
 			})
 		end,
