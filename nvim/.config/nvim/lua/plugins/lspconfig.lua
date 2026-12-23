@@ -116,11 +116,11 @@ return {
 				},
 			})
 			vim.lsp.config("asm_lsp", {
-				cmd = { "asm_lsp" },
+				cmd = { "asm-lsp" },
 				capabilities = capabilities,
 				filetypes = { "asm", "s", "S" },
 			})
-			vim.lsp.config("bashls", {
+			vim.lsp.config("bash-language-server", {
 				cmd = { "bashls" },
 				capabilities = capabilities,
 				filetypes = { "sh" },
@@ -136,12 +136,12 @@ return {
 				filetypes = { "cs" },
 			})
 			vim.lsp.config("cssls", {
-				cmd = { "cssls" },
+				cmd = { "vscode-css-language-server" },
 				capabilities = capabilities,
 				filetypes = { "css", "less", "scss" },
 			})
 			vim.lsp.config("neocmake", {
-				cmd = { "neocmake" },
+				cmd = { "neocmakelsp" },
 				capabilities = capabilities,
 				filetypes = { "" },
 			})
@@ -151,17 +151,17 @@ return {
 				filetypes = { "go" },
 			})
 			vim.lsp.config("html", {
-				-- cmd = {"html"},
+				cmd = { "vscode-html-language-server" },
 				capabilities = capabilities,
 				filetypes = { "html" },
 			})
 			vim.lsp.config("hyprls", {
-				cmd = { "clangd" },
+				cmd = { "hyprls" },
 				capabilities = capabilities,
-				filetypes = { "conf" },
+				-- filetypes = { "conf" },
 			})
 			vim.lsp.config("jsonls", {
-				cmd = { "jsonls" },
+				cmd = { "vscode-json-language-server" },
 				capabilities = capabilities,
 				filetypes = { "json" },
 			})
