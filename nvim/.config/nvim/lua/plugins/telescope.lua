@@ -19,15 +19,16 @@ return {
 					TelescopeBorder = { bg = colors.mantle, fg = colors.mantle },
 
 					TelescopePromptNormal = { bg = colors.surface0 },
-					TelescopePromptTitle = { bg = colors.red, fg = colors.mantle },
+					TelescopePromptTitle = { bg = colors.red, fg = "#000000", bold = true },
 					TelescopePromptBorder = { bg = colors.surface0, fg = colors.surface0 },
 					TelescopePromptCounter = { bg = colors.surface0 },
 
-					TelescopeResultsTitle = { fg = colors.mantle, bg = colors.mantle },
+					TelescopeResultsTitle = { fg = colors.mantle, bg = colors.surface0 },
 
-					TelescopeSelection = { bg = colors.surface0, fg = colors.text },
+					TelescopeSelection = { bg = colors.surface0 },
 
-					TelescopePreviewTitle = { bg = colors.green, fg = colors.mantle },
+					TelescopePreviewTitle = { bg = colors.green, fg = colors.mantle, bold = true },
+					TelescopeMatching = { fg = colors.red },
 				}
 
 				for hl, col in pairs(TelescopeColor) do
@@ -61,17 +62,20 @@ return {
 					layout_config = {
 						horizontal = {
 							prompt_position = "top",
-							preview_width = 0.55,
-							results_width = 0.8,
+							-- results = {
+							-- 	height = 0.5,
+							-- },
+							-- preview_width = 0.55,
+							-- results_width = 0.8,
 						},
 						vertical = {
 							mirror = false,
 							prompt_position = "top",
 						},
+						width = 0.8,
+						height = 0.9,
+						preview_cutoff = 120,
 					},
-					width = 0.87,
-					height = 0.8,
-					preview_cutoff = 120,
 				},
 				file_sorter = require("telescope.sorters").get_fuzzy_file,
 				file_ignore_patterns = { "node_modules" },
@@ -110,6 +114,9 @@ return {
 					find_files = {
 						hidden = true,
 					},
+				},
+				preview = {
+					treesitter = true,
 				},
 			})
 		end,
