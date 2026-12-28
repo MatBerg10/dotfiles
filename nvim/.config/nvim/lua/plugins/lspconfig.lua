@@ -217,116 +217,22 @@ return {
 				capabilities = capabilities,
 				filetypes = { "yaml" },
 			})
+			vim.lsp.config("*", {
+				root_markers = { ".git" },
+			})
 		end,
 	},
-
-	-- {
-	-- 	"nvimtools/none-ls.nvim",
-	-- 	dependencies = {
-	--        "gbprod/none-ls-shellcheck.nvim",
-	-- 		},
-	-- 	config = function()
-	-- 		local null_ls = require("null-ls")
-	-- 		null_ls.setup({
-	-- 			sources = {
-	-- 				null_ls.builtins.formatting.asmfmt,
-	--
-	-- 				require("none-ls-shellcheck.diagnostics"),
-	-- 				require("none-ls-shellcheck.code_actions"),
-	-- 				null_ls.builtins.formatting.shellharden,
-	-- 				null_ls.builtins.formatting.shfmt,
-	--
-	-- 				null_ls.builtins.formatting.clang_format,
-	--
-	-- 				null_ls.builtins.diagnostics.sonarlint,
-	-- 				null_ls.builtins.formatting.csharpier,
-	--
-	-- 				null_ls.builtins.diagnostics.cmake_lint,
-	--
-	-- 				null_ls.builtins.diagnostics.stylelint,
-	--
-	-- 				null_ls.builtins.formatting.gofmt,
-	-- 				null_ls.builtins.diagnostics.revive,
-	-- 				null_ls.builtins.formatting.goimports,
-	-- 				null_ls.builtins.formatting.goimports_reviser,
-	-- 				null_ls.builtins.formatting.golines,
-	--
-	-- 				null_ls.builtins.diagnostics.markuplint,
-	-- 				null_ls.builtins.formatting.prettierd,
-	--
-	-- 				null_ls.builtins.diagnostics.jsonlint,
-	-- 				null_ls.builtins.formatting.biome,
-	--
-	-- 				null_ls.builtins.diagnostics.checkstyle,
-	--
-	-- 				null_ls.builtins.diagnostics.standardjs,
-	-- 				null_ls.builtins.formatting.standardjs,
-	-- 				null_ls.builtins.diagnostics.standardts,
-	-- 				null_ls.builtins.formatting.standardts,
-	--
-	-- 				null_ls.builtins.formatting.ktfmt,
-	-- 				null_ls.builtins.diagnostics.detekt,
-	--
-	-- 				null_ls.builtins.diagnostics.selene,
-	-- 				null_ls.builtins.formatting.stylua,
-	--
-	-- 				null_ls.builtins.diagnostics.mbake,
-	-- 				null_ls.builtins.formatting.mbake,
-	-- 				null_ls.builtins.diagnostics.write_good,
-	--
-	-- 				null_ls.builtins.diagnostics.pylint,
-	-- 				null_ls.builtins.formatting.json_repair,
-	-- 				null_ls.builtins.formatting.isort,
-	-- 				null_ls.builtins.formatting.black,
-	--
-	-- 				null_ls.builtins.diagnostics.yamllint,
-	-- 				null_ls.builtins.formatting.yamlfmt,
-	--
-	-- 				null_ls.builtins.hover.printenv,
-	-- 			}
-	-- 			-- sources = {
-	-- 			-- 	null_ls.builtins.diagnostics.ast_grep,
-	-- 			-- 	null_ls.builtins.diagnostics.bacon,
-	-- 			-- 	null_ls.builtins.diagnostics.bacon_ls,
-	-- 			-- 	null_ls.builtins.diagnostics.biome,
-	-- 			-- 	null_ls.builtins.diagnostics.checkmake,
-	-- 			-- 	null_ls.builtins.diagnostics.cmakelang,
-	-- 			-- 	null_ls.builtins.diagnostics.cmakelint,
-	-- 			-- 	null_ls.builtins.diagnostics.codespell,
-	-- 			-- 	null_ls.builtins.diagnostics.cpplint,
-	-- 			-- 	null_ls.builtins.diagnostics.htmlhint,
-	-- 			-- 	null_ls.builtins.diagnostics.jsonlint,
-	-- 			-- 	null_ls.builtins.diagnostics.pylint,
-	-- 			-- 	null_ls.builtins.diagnostics.rstcheck,
-	-- 			-- 	null_ls.builtins.diagnostics.shellharden,
-	-- 			-- 	null_ls.builtins.diagnostics.standardjs,
-	-- 			-- 	null_ls.builtins.diagnostics.standardts,
-	-- 			-- 	null_ls.builtins.diagnostics.stylelint,
-	-- 			-- 	null_ls.builtins.diagnostics.write_good,
-	-- 			--
-	-- 			-- 	null_ls.builtins.formatting.asmfmt,
-	-- 			-- 	null_ls.builtins.formatting.ast_grep,
-	-- 			-- 	null_ls.builtins.formatting.biome,
-	-- 			-- 	null_ls.builtins.formatting.black,
-	-- 			-- 	null_ls.builtins.formatting.clang_format,
-	-- 			-- 	null_ls.builtins.formatting.cmakelang,
-	-- 			-- 	null_ls.builtins.formatting.csharpier,
-	-- 			-- 	null_ls.builtins.formatting.goimports,
-	-- 			-- 	null_ls.builtins.formatting.golines,
-	-- 			-- 	null_ls.builtins.formatting.isort,
-	-- 			-- 	null_ls.builtins.formatting.jq,
-	-- 			-- 	null_ls.builtins.formatting.prettier,
-	-- 			-- 	null_ls.builtins.formatting.prettierd,
-	-- 			-- 	null_ls.builtins.formatting.rustfmt,
-	-- 			-- 	null_ls.builtins.formatting.shellcheck,
-	-- 			-- 	null_ls.builtins.formatting.shfmt,
-	-- 			-- 	null_ls.builtins.formatting.standardjs,
-	-- 			-- 	null_ls.builtins.formatting.standardts,
-	-- 			-- 	null_ls.builtins.formatting.stylua,
-	-- 			--
-	-- 			-- 	-- null_ls.builtins .. stylua,
-	-- 			-- },
-	-- 		})
-	-- 	end,
-	-- },
+	{
+		"folke/lazydev.nvim",
+		ft = "lua", -- only load on lua files
+		opts = {
+			library = {
+				-- See the configuration section for more details
+				-- Load LuaLS's bundled luv types when `vim.uv` is found (Neovim < 0.12).
+				{ path = "${lua_ls}/luv/library", words = { "vim%.uv" } },
+				-- Load nvim-lspconfig's generated types for `lspconfig.settings.*` annotations.
+				{ path = "nvim-lspconfig/lua/lspconfig/types/lsp", words = { "lspconfig%.settings%." } },
+			},
+		},
+	},
 }
