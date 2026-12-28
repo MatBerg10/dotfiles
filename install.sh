@@ -10,7 +10,6 @@ echo " Install oh-my-zsh"
 rm -rf ~/.oh-my-zsh/
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 echo 'alias vim=nvim' >> ~/.zshrc
-source ~/.zshrc
 
 echo " Load configuration files"
 stow ~/.dotfiles/nvim ~/.dotfiles/tmux ~/.dotfiles/starship
