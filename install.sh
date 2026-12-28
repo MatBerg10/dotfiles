@@ -11,7 +11,6 @@ echo 'alias vim=nvim' >> ~/.zshrc
 source ~/.zshrc
 
 # Load configuration files
-git clone https://github.com/MatBerg10/dotfiles ~/.dotfiles
 stow ~/.dotfiles/nvim ~/.dotfiles/tmux ~/.dotfiles/starship
 
 # Install starship
