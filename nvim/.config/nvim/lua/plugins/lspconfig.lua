@@ -31,7 +31,7 @@ return {
 					"jsonls",
 					"jsonlint",
 					"biome",
-					"jdtls",
+					"jls",
 					"checkstyle",
 					"ts_ls",
 					"standardjs",
@@ -75,7 +75,6 @@ return {
 					"hyprls",
 					"jsonls",
 					"biome",
-					"jdtls",
 					"ts_ls",
 					"kotlin_lsp",
 					"lua_ls",
@@ -90,6 +89,9 @@ return {
 
 	{
 		"neovim/nvim-lspconfig",
+		dependencies = {
+			"idelice/nvim-jls"
+		},
 		config = function()
 			local lspconfig = require("lspconfig")
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -170,8 +172,8 @@ return {
 				capabilities = capabilities,
 				filetypes = { "json", "js", "ts" },
 			})
-			vim.lsp.config("jdtls", {
-				cmd = { "jdtls" },
+			vim.lsp.config("jls", {
+				cmd = { "jls" },
 				capabilities = capabilities,
 				filetypes = { "java" },
 			})

@@ -42,6 +42,7 @@ return {
 				}),
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
+					{ name = "lazydev" },
 					{ name = "luasnip"},
 					{ name = "cmp_lsp_rs"},
 					{ name = "nvim_lsp_signature_help"},
