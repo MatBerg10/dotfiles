@@ -1,9 +1,9 @@
-# Set default shell (zsh)
-sudo chsh $(which zsh)
-
 # Install every apt package
 sudo apt update && sudo apt upgrade
 sudo apt install build-essential ripgrep fzf stow tmux gcc rustup zsh
+
+# Set default shell (zsh)
+sudo chsh $(which zsh)
 
 # Install oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
